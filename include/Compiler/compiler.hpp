@@ -280,7 +280,6 @@ private:
     CompileStmtResult compile_stmt(AST::Stmt* s);
     CompileStmtResult compile_block(AST::BlockStmt* s);
     CompileStmtResult compile_expr_stmt(AST::ExprStmt* s);
-    CompileStmtResult compile_assignment_stmt(AST::AssignStmt* s);
     CompileStmtResult compile_if(AST::IfElseStmt* s);
     CompileStmtResult compile_while(AST::WhileStmt* s);
     CompileStmtResult compile_function_def(AST::FuncDefStmt* f);

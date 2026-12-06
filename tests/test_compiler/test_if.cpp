@@ -8,6 +8,8 @@
 
 #include "test_compiler_common.h"
 
+#include <gtest/gtest.h>
+
 TEST(CompilerIf, SimpleIfNoElse)
 {
     Chunk* chunk = compile_ok("اذا س:\n"

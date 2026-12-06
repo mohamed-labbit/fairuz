@@ -13,7 +13,12 @@
 #include "Diag/diagnostic.hpp"
 #include "Diag/runtime_error.hpp"
 #include "File.hpp"
+#include "IR/CFG.hpp"
+#include "IR/SSA.hpp"
+#include "IR/cfg_printer.hpp"
+#include "IR/ssa_printer.hpp"
 #include "Interpreter/vm.hpp"
+#include "Parser/ast.hpp"
 #include "Parser/ast_printer.hpp"
 #include "Parser/parser.hpp"
 #include "Support/arena.hpp"
@@ -160,6 +165,42 @@ RunResult run_file(char const* filepath, RunContext& context)
     auto const& options = context.options;
     parser::Parser parser(&file, options.dump_ast ? parser::BodyParsing::EAGER : parser::BodyParsing::LAZY);
     auto statements = parser.parse_program();
+    /// print the CFG
+    /*
+    {
+        for (auto stmt : statements) {
+            if (AST::is_func(stmt)) {
+                CFGBuilder cfg_builder;
+                auto cfg = cfg_builder.build_function_cfg(AST::as_function_def(stmt));
+                if (cfg) print_cfg(*cfg);
+            }
+        }
+    }
+
+    /// print the SSA
+    {
+        for (auto stmt : statements) {
+            if (AST::is_func(stmt)) {
+                SSAEmitter ssa_emitter;
+                for (auto p : AST::as_function_def(stmt)->params) {
+                    if (AST::is_identifier(p)) ssa_emitter.m_current[AST::as_identifier(p)->spelling] = 0;
+                }
+                std::cout << '\n';
+                std::cout << "Function SSA begin:" << '\n';
+                for (auto sub_stmt : AST::as_block(AST::as_function_def(stmt)->body)->stmts) {
+                    if (AST::is_expr(sub_stmt)) {
+                        if (auto instr = ssa_emitter.lower_assignment(
+                                AST::as_assignment_expr(AST::as_expr_stmt(sub_stmt)->expr))) {
+                            SSAForm form { *instr };
+                            print_ssa(std::cout, form);
+                        }
+                    }
+                }
+                std::cout << "Function SSA end" << '\n';
+            }
+        }
+    }
+    */
 
     REQUIRE_NO_ERRORS();
 

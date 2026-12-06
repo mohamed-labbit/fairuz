@@ -47,7 +47,6 @@ class DictExpr;
 class GetExpr;
 
 class ExprStmt;
-class AssignStmt;
 class IfElseStmt;
 class WhileStmt;
 class ForStmt;
@@ -134,7 +133,6 @@ public:
     virtual ~StmtVisitor() = default;
 
     virtual void visit(ExprStmt&) = 0;
-    virtual void visit(AssignStmt&) = 0;
     virtual void visit(IfElseStmt&) = 0;
     virtual void visit(WhileStmt&) = 0;
     virtual void visit(ForStmt&) = 0;
